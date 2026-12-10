@@ -40,7 +40,7 @@ H.play(155); { const html = H.$('board').children[0].children[0].innerHTML, o = 
 
 // perder por fallos (mundo 8: corazones)
 H.play(215); { const st = D().st; let a = null;
-  for (let r = 0; r < st.R && !a; r++) for (let c = 0; c + 1 < st.C && !a; c++) if (check(st, [r, c], [r, c + 1]).k === 'miss') a = [[r, c], [r, c + 1]];
+  for (let r = 0; r < st.R && !a; r++) for (let c = 0; c + 2 < st.C && !a; c++) if (check(st, [r, c], [r, c + 2]).k === 'miss') a = [[r, c], [r, c + 2]];
   chk(st.lives > 0, 'hay vidas'); for (let k = 0; k < 20 && !H.ended(); k++) G.commit(...a);
   chk(H.endTitle() === '¡Ups! Sin vidas' && D().misses === st.lives, 'perder por fallos: ' + H.endTitle()) }
 
@@ -56,5 +56,5 @@ chk(JSON.parse(H.store['sopa.p.Ana.stats']).words >= 100 && JSON.parse(H.store['
 // extras (aspectos con medalla) y el mapa de todos los mundos se pintan sin errores
 H.click('iExtras'); chk(H.$('mExtras').classList.contains('open'), 'extras');
 H.store['sopa.p.Ana.max'] = '351'; H.click('bLevels'); for (let w = 0; w < 12; w++) H.click('mNext'); chk(H.$('mapTitle').textContent.includes('Sin final'), 'mapa sin fin: ' + H.$('mapTitle').textContent);
-chk(Object.keys(H.store).every(k => k.startsWith('sopa.')), 'solo claves sopa.*: ' + Object.keys(H.store).filter(k => !k.startsWith('sopa.')));
+chk(Object.keys(H.store).every(k => (k.startsWith('sopa.') || k === 'juegos.current')), 'solo claves sopa.*: ' + Object.keys(H.store).filter(k => !(k.startsWith('sopa.') || k === 'juegos.current')));
 console.log(`fallos: ${fails}`); process.exit(fails ? 1 : 0);

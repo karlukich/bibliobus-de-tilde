@@ -43,6 +43,7 @@ function commit(a, b) {
     bonusFound = true; hints++; S.stat('secrets'); S.sfx('pop'); S.buzz([10, 40, 10]); S.tip('¡Palabra secreta! Ganas una pista más.'); draw(); hud();
   } else if (res.k === 'found') { S.sfx('soft'); S.tip('Esa palabra ya la tienes.') }
   else if (res.k === 'near') { S.sfx('soft'); S.tip('¡Casi! Arrastra hasta la última letra.') }
+  else if (res.k === 'over') { S.sfx('soft'); S.tip('¡Casi! Te has pasado: suelta justo en la última letra.') }
   else if (res.k === 'miss') {
     misses++; S.sfx('bump'); S.buzz([20, 30, 20]); S.shake();
     if (st.lives) { lives--; hud(true); if (lives <= 0) return S.end(false, { why: 'lives', sub: 'Antes de soltar el dedo, comprueba que la palabra esté entera.' }), res.k; S.tip(`Esa no es. Te ${lives === 1 ? 'queda 1 corazón' : `quedan ${lives} corazones`}.`) }
@@ -53,6 +54,16 @@ function commit(a, b) {
 function hint() {
   const i = nextHint(); if (!hints || i < 0 || S.done) return;
   hinted.push(i); hints--; hintsUsed++; S.sfx('pop'); S.tip('La letra con círculo es el comienzo de una palabra.'); draw(); hud();
+}
+// después de su mundo, la lista a medias, el reloj y los corazones salen solo en algunos niveles: avisa cuando tocan
+function extraTip(l) {
+  const p = st.spec, k = (l - 1) % WORLD_LEN, w = p.world, M = MECH_AT;
+  const on = [p.veil && w !== M.veil && 'lista a medias', p.timer && w !== M.timer && 'reloj', p.lives && w !== M.lives && 'corazones'].filter(Boolean);
+  if (!on.length) return '';
+  const list = on.length > 1 ? on.slice(0, -1).join(', ') + ' y ' + on[on.length - 1] : on[0];
+  if (p.boss) return `¡Nivel final del mundo! Más grande de lo normal y con ${list}.`;
+  if (k < 3 && w < 10) return w === M.all ? '' : `${WORLD_DATA[w].tip} Además: ${list}.`;
+  return `En esta sopa: ${list}.`;
 }
 const cellAt = e => toCell(st, rect, e.clientX, e.clientY);
 function listen(el) {
@@ -106,7 +117,7 @@ return {
     svgEl.appendChild(capsEl); svgEl.appendChild(curEl); svgEl.appendChild(letters);
     wrap.appendChild(listEl); wrap.appendChild(svgEl); ctx.el.appendChild(wrap);
     listen(svgEl); draw(); hud();
-    return { seconds: st.seconds };
+    return { seconds: st.seconds, tip: ctx.daily ? '' : extraTip(ctx.level) };
   },
   action: hint,
   skin(k) { colors = k.colors; if (st && capsEl) draw() },

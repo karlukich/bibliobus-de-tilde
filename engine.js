@@ -5,26 +5,26 @@ function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>>
 
 // 20 temas, dos por mundo (el mundo w usa THEMES[2w] y THEMES[2w+1]); el jefe de cada mundo mezcla los dos.
 const THEMES = [
-  ['Frutas', 'manzana pera plátano naranja limón fresa cereza uva melón sandía piña kiwi mango ciruela melocotón higo granada mandarina pomelo papaya coco mora frambuesa arándano dátil nectarina castaña nuez almendra aguacate membrillo lima níspero caqui avellana'],
-  ['Huerta', 'tomate lechuga cebolla ajo zanahoria patata pimiento pepino calabaza berenjena puerro apio col coliflor brócoli espinaca acelga judía guisante haba maíz rábano nabo alcachofa espárrago calabacín perejil albahaca lenteja garbanzo seta remolacha romero tomillo orégano'],
-  ['Cocina', 'sartén olla cazo cuchara tenedor cuchillo plato vaso taza jarra horno nevera fogón mantel servilleta batidora colador rallador bandeja tapa cazuela embudo rodillo delantal fregadero grifo tostadora cucharón molde mortero balanza cesta botella tarro salero microondas'],
-  ['Comida', 'pan queso jamón huevo tortilla paella sopa arroz pasta pizza ensalada croqueta empanada cocido gazpacho filete pollo pescado chorizo galleta magdalena bizcocho flan natillas churros yogur miel mermelada aceite vinagre azúcar harina turrón chocolate helado tarta'],
-  ['Granja', 'vaca cerdo oveja cabra caballo burro gallina gallo pollito pato conejo perro gato ratón toro ternero cordero oca pavo mula establo granero tractor corral heno paja leche lana pastor cencerro abeja colmena arado yegua potro'],
-  ['Bosque', 'lobo zorro ciervo jabalí ardilla búho lechuza águila halcón erizo tejón lince castor nutria rana sapo serpiente lagarto mariposa hormiga caracol gusano araña mochuelo gorrión cuervo urraca jilguero topo liebre cigüeña bellota roble helecho musgo'],
-  ['Mar', 'ola playa arena concha cangrejo medusa gaviota faro isla marea espuma roca alga delfín ballena tiburón pulpo foca tortuga coral perla ancla barco vela remo bote puerto muelle red boya costa bahía acantilado toalla sombrilla cubo pala'],
-  ['Puerto', 'sardina atún merluza bacalao salmón trucha anchoa boquerón calamar gamba langosta mejillón almeja ostra sepia lubina dorada rape lenguado besugo pescador anzuelo caña cebo velero barca timón mástil capitán marinero brújula lonja nudo cuerda redes grúa'],
-  ['Música', 'piano guitarra violín flauta tambor trompeta arpa acordeón saxofón batería bajo maracas pandereta triángulo clarinete oboe tuba gaita ukelele nota canción ritmo melodía coro orquesta concierto partitura compás solfeo cantante voz eco sonido silencio banda'],
-  ['Fiesta', 'globo tarta vela regalo confeti guirnalda payaso disfraz máscara farolillo baile verbena feria noria carrusel algodón piñata petardo cohete bengala desfile carroza sombrero invitado sorpresa alegría risa brindis pastel caramelo gigante cabezudo cumpleaños'],
-  ['Viajes', 'maleta mochila mapa brújula billete pasaporte hotel viaje turista guía foto cámara postal recuerdo frontera aduana equipaje excursión camino ruta destino tienda saco linterna plano museo castillo catedral puente mirador aventura paisaje'],
-  ['Transportes', 'tren coche autobús avión barco bicicleta moto camión taxi metro tranvía globo patinete furgoneta carro velero ferry submarino cohete andén estación vía vagón rueda motor volante piloto parada semáforo gasolina maquinista avioneta tractor'],
-  ['Hogar', 'casa puerta ventana tejado pared suelo techo escalera salón cocina baño dormitorio pasillo balcón jardín garaje sofá sillón mesa silla cama armario estantería lámpara espejo alfombra cortina cojín almohada manta sábana chimenea reloj cuadro llave timbre buzón'],
-  ['Ropa', 'camisa camiseta pantalón falda vestido abrigo chaqueta jersey bufanda guante gorro sombrero zapato bota sandalia calcetín media pijama bata cinturón corbata chaleco blusa chándal bañador botón bolsillo cremallera pañuelo gorra paraguas bolso anillo collar pulsera pendiente'],
-  ['Tiempo', 'sol lluvia nube viento nieve granizo niebla tormenta rayo trueno relámpago arcoíris escarcha hielo calor frío brisa huracán tornado rocío charco chubasco nublado otoño invierno verano primavera clima helada sequía temporal ventisca aguacero'],
-  ['Montaña', 'montaña valle río lago bosque cumbre colina cueva cascada piedra árbol flor hierba prado sendero pino abeto glaciar volcán arroyo fuente cabaña refugio cima ladera pradera barranco orilla desierto roca nieve camino'],
-  ['Oficios', 'médico enfermera maestro bombero policía cartero panadero cocinero pintor músico piloto carpintero fontanero jardinero granjero pescador abogado juez dentista actor actriz cantante escritor peluquero arquitecto periodista conductor sastre zapatero mecánico librero camarero alcalde científico barrendero cajero'],
-  ['Ciudad', 'calle plaza avenida parque fuente banco farola semáforo acera edificio tienda mercado iglesia hospital colegio museo teatro cine biblioteca estación quiosco puente torre barrio esquina portal ascensor buzón papelera panadería farmacia estadio zoo piscina oficina'],
-  ['Cuentos', 'dragón princesa príncipe castillo bruja hada mago gigante duende enano sirena unicornio caballero espada escudo corona tesoro mapa cofre varita hechizo pócima torre lobo ogro rey reina palacio trono pirata fantasma zapatilla espejo'],
-  ['Libros', 'libro página cuento poema novela autor letra palabra frase lápiz goma papel cuaderno pizarra tiza mochila regla tijeras pegamento estuche biblioteca lector portada capítulo título tinta pluma carta historia verso rima leyenda fábula revista periódico atlas'],
+  ['Frutas', 'manzana pera plátano naranja limón fresa cereza uva melón sandía piña kiwi mango ciruela melocotón higo granada mandarina pomelo papaya coco mora frambuesa arándano dátil nectarina castaña nuez almendra aguacate membrillo lima níspero caqui avellana grosella lichi maracuyá guayaba pitaya chirimoya carambola tamarindo orejón endrina madroño guinda zarzamora piñón pistacho anacardo breva fresón banana pasa'],
+  ['Huerta', 'tomate lechuga cebolla ajo zanahoria patata pimiento pepino calabaza berenjena puerro apio col coliflor brócoli espinaca acelga judía guisante haba maíz rábano nabo alcachofa espárrago calabacín perejil albahaca lenteja garbanzo seta remolacha romero tomillo orégano boniato chirivía endibia escarola rúcula berro cardo hinojo cebollino pepinillo alubia menta laurel azafrán guindilla jengibre lombarda repollo semilla azada regadera surco'],
+  ['Cocina', 'sartén olla cazo cuchara tenedor cuchillo plato vaso taza jarra horno nevera fogón mantel servilleta batidora colador rallador bandeja tapa cazuela embudo rodillo delantal fregadero grifo tostadora cucharón molde mortero balanza cesta botella tarro salero microondas espátula sopera tetera cafetera exprimidor abrelatas trapo estropajo cubierto vajilla copa cuenco termo freidora tabla pinza receta despensa alacena fiambrera'],
+  ['Comida', 'pan queso jamón huevo tortilla paella sopa arroz pasta pizza ensalada croqueta empanada cocido gazpacho filete pollo pescado chorizo galleta magdalena bizcocho flan natillas churros yogur miel mermelada aceite vinagre azúcar harina turrón chocolate helado tarta fabada pisto salmorejo migas torrija buñuelo rosquilla ensaimada polvorón mazapán bocadillo salchicha lomo albóndiga canelones lasaña macarrones puré caldo bollo morcilla fideos salsa mayonesa'],
+  ['Granja', 'vaca cerdo oveja cabra caballo burro gallina gallo pollito pato conejo perro gato ratón toro ternero cordero oca pavo mula establo granero tractor corral heno paja leche lana pastor cencerro abeja colmena arado yegua potro gallinero pocilga cuadra abrevadero pienso cabrito lechón carnero becerro pollino ganso veleta espiga trigo cebada molino carreta horca rastrillo pajar'],
+  ['Bosque', 'lobo zorro ciervo jabalí ardilla búho lechuza águila halcón erizo tejón lince castor nutria rana sapo serpiente lagarto mariposa hormiga caracol gusano araña mochuelo gorrión cuervo urraca jilguero topo liebre cigüeña bellota roble helecho musgo corzo gamo comadreja garduña murciélago petirrojo grillo luciérnaga escarabajo mariquita libélula avispa salamandra tritón víbora culebra encina castaño fresno abedul hongo tronco'],
+  ['Mar', 'ola playa arena concha cangrejo medusa gaviota faro isla marea espuma roca alga delfín ballena tiburón pulpo foca tortuga coral perla ancla barco vela remo bote puerto muelle red boya costa bahía acantilado toalla sombrilla cubo pala caracola bañista socorrista flotador aleta gafas orca morsa pingüino náufrago buceo buzo duna horizonte salitre oleaje corriente arrecife hamaca chancla'],
+  ['Puerto', 'sardina atún merluza bacalao salmón trucha anchoa boquerón calamar gamba langosta mejillón almeja ostra sepia lubina dorada rape lenguado besugo pescador anzuelo caña cebo velero barca timón mástil capitán marinero brújula lonja nudo cuerda redes grúa jurel caballa rodaballo langostino cigala centollo percebe berberecho navaja chipirón pesquero remolcador carguero contenedor amarre proa popa cubierta bodega nasa'],
+  ['Música', 'piano guitarra violín flauta tambor trompeta arpa acordeón saxofón batería bajo maracas pandereta triángulo clarinete oboe tuba gaita ukelele nota canción ritmo melodía coro orquesta concierto partitura compás solfeo cantante voz eco sonido silencio banda chelo contrabajo fagot trombón bandurria laúd órgano xilófono timbal platillo zambomba lira armónica corneta batuta director tenor soprano estribillo tecla atril micrófono nana himno bolero tango vals copla zarzuela ópera flamenco rumba sardana muñeira pandero bombo silbato campana cascabel trío cuarteto acorde clave'],
+  ['Fiesta', 'globo tarta vela regalo confeti guirnalda payaso disfraz máscara farolillo baile verbena feria noria carrusel algodón piñata petardo cohete bengala desfile carroza sombrero invitado sorpresa alegría risa brindis pastel caramelo gigante cabezudo cumpleaños charanga pasacalles romería procesión tómbola barraca caseta serpentina antifaz invitación matasuegas ponche banderín palmas bailarina fandango jota sevillanas pasodoble guateque comparsa chirigota carnaval pregón traca aperitivo merienda banquete zancos malabares títere marioneta atracción tiovivo rifa concurso premio trofeo'],
+  ['Viajes', 'maleta mochila mapa brújula billete pasaporte hotel viaje turista guía foto cámara postal recuerdo frontera aduana equipaje excursión camino ruta destino tienda saco linterna plano museo castillo catedral puente mirador aventura paisaje albergue camping caravana itinerario reserva visita monumento crucero parador pensión taquilla horario consigna embarque escala vuelo idioma peregrino aeropuerto maletín neceser riñonera acampada hostal visado moneda ruinas templo pirámide safari selva oasis trayecto llegada salida regreso'],
+  ['Transportes', 'tren coche autobús avión barco bicicleta moto camión taxi metro tranvía globo patinete furgoneta carro velero ferry submarino cohete andén estación vía vagón rueda motor volante piloto parada semáforo gasolina maquinista avioneta tractor dirigible monopatín remolque ambulancia carruaje diligencia teleférico funicular trineo canoa lancha yate hidroavión claxon matrícula autopista carretera peaje rotonda túnel pasajero revisor camioneta limusina triciclo tándem planeador barcaza piragua balsa góndola autocar furgón neumático pedal manillar sillín casco'],
+  ['Hogar', 'casa puerta ventana tejado pared suelo techo escalera salón cocina baño dormitorio pasillo balcón jardín garaje sofá sillón mesa silla cama armario estantería lámpara espejo alfombra cortina cojín almohada manta sábana chimenea reloj cuadro llave timbre buzón azotea desván sótano trastero recibidor terraza persiana radiador enchufe bombilla aspiradora lavadora escoba fregona perchero mecedora cómoda mesilla florero maceta felpudo edredón ducha bañera lavabo cajón vitrina aparador biombo tapiz jarrón candil cerrojo picaporte bisagra baldosa azulejo'],
+  ['Ropa', 'camisa camiseta pantalón falda vestido abrigo chaqueta jersey bufanda guante gorro sombrero zapato bota sandalia calcetín media pijama bata cinturón corbata chaleco blusa chándal bañador botón bolsillo cremallera pañuelo gorra paraguas bolso anillo collar pulsera pendiente babucha alpargata mocasín gabardina cazadora sudadera mallas leotardo camisón boina capucha mitones manga cuello dobladillo costura percha broche tirantes peto chal capa túnica poncho visera pajarita tacón suela cordón hebilla lazo encaje seda lino pana manopla orejera rebeca'],
+  ['Tiempo', 'sol lluvia nube viento nieve granizo niebla tormenta rayo trueno relámpago arcoíris escarcha hielo calor frío brisa huracán tornado rocío charco chubasco nublado otoño invierno verano primavera clima helada sequía temporal ventisca aguacero llovizna chaparrón nevada remolino vendaval ciclón bochorno cierzo tramontana poniente levante termómetro aurora ocaso amanecer atardecer luna cielo humedad calima deshielo sombra soleado despejado borrasca tempestad diluvio monzón neblina bruma relente nubarrón tifón estrella'],
+  ['Montaña', 'montaña valle río lago bosque cumbre colina cueva cascada piedra árbol flor hierba prado sendero pino abeto glaciar volcán arroyo fuente cabaña refugio cima ladera pradera barranco orilla desierto roca camino picacho cordillera sierra macizo collado risco peña cañón meseta loma cerro alud avalancha bastón crampón piolet escalador rebeco marmota buitre manantial torrente nevero grieta sima gruta cresta laguna pastizal ermita aldea huella pinar hayedo brezo'],
+  ['Oficios', 'médico enfermera maestro bombero policía cartero panadero cocinero pintor músico piloto carpintero fontanero jardinero granjero pescador abogado juez dentista actor actriz cantante escritor peluquero arquitecto periodista conductor sastre zapatero mecánico librero camarero alcalde científico barrendero cajero albañil pastelero carnicero frutero pescadero florista costurera modista relojero herrero alfarero minero bailarín fotógrafo astronauta ingeniero profesor taxista vendedor repartidor cirujano pediatra notario banquero tendero joyero lechero ganadero leñador cerrajero escultor guardia azafata vigilante camionero'],
+  ['Ciudad', 'calle plaza avenida parque fuente banco farola semáforo acera edificio tienda mercado iglesia hospital colegio museo teatro cine biblioteca estación quiosco puente torre barrio esquina portal ascensor buzón papelera panadería farmacia estadio zoo piscina oficina glorieta bulevar callejón bordillo mercadillo comisaría correos tráfico atasco vecino peatón fachada pasaje galería cafetería frutería librería zapatería juguetería ferretería peluquería guardería gimnasio andamio estatua cabina cartel anuncio escaparate pasarela'],
+  ['Cuentos', 'dragón princesa príncipe castillo bruja hada mago gigante duende enano sirena unicornio caballero espada escudo corona tesoro mapa cofre varita hechizo pócima torre lobo ogro rey reina palacio trono pirata fantasma zapatilla espejo madrastra caperucita gnomo elfo cíclope centauro pegaso grifo monstruo habichuela laberinto mazmorra torreón trovador bufón doncella escudero hechicera amuleto conjuro maldición genio sultán camello jinete corcel armadura batalla cenicienta pulgarcito duquesa marqués vasallo'],
+  ['Libros', 'libro página cuento poema novela autor letra palabra frase lápiz goma papel cuaderno pizarra tiza mochila regla tijeras pegamento estuche biblioteca lector portada capítulo título tinta pluma carta historia verso rima leyenda fábula revista periódico atlas índice prólogo epílogo editorial imprenta lectura biografía cómic tebeo diario ensayo relato párrafo renglón margen tilde sílaba vocal alfabeto abecedario poeta narrador personaje misterio trama tomo volumen edición ejemplar folio préstamo lupa sello apunte dictado redacción ortografía'],
 ].map(([name, list]) => ({ name, words: list.split(' ') }));
 
 const ACC = { 'Á': 'A', 'É': 'E', 'Í': 'I', 'Ó': 'O', 'Ú': 'U', 'Ü': 'U' };
@@ -53,9 +53,10 @@ function scan(grid, set, maxLen) {
 }
 function shuffle(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 // palabras del nivel: sin repetidas ni contenidas unas en otras (ni al revés)
+// sin r, toma la lista en su orden (niveles de la historia: ver levelSpec)
 function pickWords(pool, n, maxLen, r, avoid = []) {
   const out = [];
-  for (const w of shuffle(pool.slice(), r)) { const s = strip(w);
+  for (const w of r ? shuffle(pool.slice(), r) : pool) { const s = strip(w);
     if (s.length < 3 || s.length > maxLen || [...avoid, ...out].some(o => related(o.s, s))) continue;
     out.push({ w, s }); if (out.length === n) break }
   return out;
@@ -109,10 +110,12 @@ function attempt(p, R, C, words, bonus, pool, r) {
 function generate(p, seed) {
   for (let grow = 0; ; grow++) {
     const C = p.cols + grow, R = p.rows + grow;
-    for (let t = 0; t < 12; t++) {
+    // historia: las palabras siguen el orden fijo del tema y los reintentos solo cambian dónde van
+    const fixed = p.order && pickWords(p.order, p.n + (p.bonus ? 1 : 0), Math.min(C, 10));
+    for (let t = 0; t < (fixed ? 40 : 12); t++) { // con palabras fijas solo cambia la colocación: más intentos antes de agrandar
       const r = rng(seed * 31 + t * 7919 + grow * 104729);
-      const words = pickWords(p.pool, p.n, Math.min(C, 10), r);
-      const bonus = p.bonus ? pickWords(p.pool, 1, Math.min(C, 8), r, words)[0] : null;
+      const words = fixed ? fixed.slice(0, p.n) : pickWords(p.pool, p.n, Math.min(C, 10), r);
+      const bonus = !p.bonus ? null : fixed ? fixed[p.n] : pickWords(p.pool, 1, Math.min(C, 8), r, words)[0];
       const st = attempt(p, R, C, words, bonus, p.pool, r);
       if (st) return { ...st, R, C };
     }
@@ -121,9 +124,12 @@ function generate(p, seed) {
 
 // Curva de dificultad: el mundo decide qué reglas hay; el modo desplaza la dificultad y fija ayudas y márgenes.
 const WORLD_LEN = 30;
+// orden fijo de cada tema; los niveles de un mundo lo recorren por tramos para que una palabra no vuelva hasta agotar el tema
+const ORDER = THEMES.map((t, i) => shuffle(t.words.slice(), rng(i * 977 + 13)));
+const rot = (a, k) => a.slice(k % a.length).concat(a.slice(0, k % a.length));
 const MECH_AT = { diag: 1, back: 2, big: 3, bonus: 4, veil: 5, timer: 6, lives: 7, cross: 8, all: 9 };
 const MODE_TUNE = { facil: { off: 0, hints: 3, lives: 5, sec: 4 }, medio: { off: 20, hints: 2, lives: 4, sec: 3 }, dificil: { off: 45, hints: 1, lives: 3, sec: 2.3 } };
-function levelSpec(l, mode = 'facil', anyTheme = 0) {
+function levelSpec(l, mode = 'facil', anyTheme = 0, bare = false) {
   const M = MODE_TUNE[mode] || MODE_TUNE.facil, w = Math.floor((l - 1) / WORLD_LEN), boss = (l - 1) % WORLD_LEN === WORLD_LEN - 1, d = l + M.off;
   const has = m => w >= MECH_AT[m], all = w === MECH_AT.all || boss;
   // las reglas de reloj, lista velada y vidas ocupan su mundo entero; después salen en parte de los niveles
@@ -132,7 +138,19 @@ function levelSpec(l, mode = 'facil', anyTheme = 0) {
   const n = Math.min(Math.floor(cols * rows / 8), 4 + Math.floor(d / 22) + (has('big') ? 1 : 0) + (boss ? 2 : 0));
   const th = anyTheme ? [anyTheme % THEMES.length] : w >= 10 ? [(l * 7) % THEMES.length] : boss ? [2 * w, 2 * w + 1] : [2 * w + l % 2];
   const pool = [...new Set(th.flatMap(i => THEMES[i].words))];
-  return { cols, rows, n, pool, theme: th.map(i => THEMES[i].name).join(' y '), diag: has('diag'), back: has('back'), big: has('big'),
+  let order = null;
+  if (!anyTheme && w < 10 && !bare) {
+    // cada tema avanza por su orden fijo desde donde lo dejó el nivel anterior del mismo tema (pares uno, impares el otro);
+    // el jefe sigue los dos. Así una palabra no vuelve hasta que se ha recorrido el tema entero.
+    const from = (i, par) => { let pos = 0;
+      for (let j = w * WORLD_LEN + 1; j < l; j++) if (j % 2 === par && (j - 1) % WORLD_LEN < WORLD_LEN - 1) {
+        const q = levelSpec(j, mode, 0, true), list = rot(ORDER[i], pos), got = pickWords(list, q.n + (q.bonus ? 1 : 0), Math.min(q.cols, 10));
+        pos += list.indexOf(got[got.length - 1].w) + 1 }
+      return rot(ORDER[i], pos) };
+    if (!boss) order = from(th[0], l % 2);
+    else { const a = from(th[0], 0), b = from(th[1], 1); order = a.flatMap((x, j) => [x, b[j]]).concat(b.slice(a.length)).filter(Boolean) }
+  }
+  return { cols, rows, n, pool, order, theme: th.map(i => THEMES[i].name).join(' y '), diag: has('diag'), back: has('back'), big: has('big'),
     bonus: has('bonus'), veil: part('veil', 2), timer: part('timer', 3), lives: part('lives', 2, 1) ? M.lives : 0, cross: has('cross'),
     hints: M.hints, sec: M.sec, world: w, boss };
 }
@@ -162,7 +180,7 @@ function toCell(st, rect, x, y) {
   const s = Math.min(rect.width / st.C, rect.height / st.R), ox = (rect.width - st.C * s) / 2, oy = (rect.height - st.R * s) / 2;
   return [(y - rect.top - oy) / s - .5, (x - rect.left - ox) / s - .5];
 }
-// ¿qué ha marcado el jugador? { k: 'word'|'bonus'|'found'|'near'|'miss'|'none', i }
+// ¿qué ha marcado el jugador? { k: 'word'|'bonus'|'found'|'near'|'over'|'miss'|'none', i }
 function check(st, a, b, found = [], bonusFound = false) {
   const cells = lineCells(a, b);
   if (!cells || cells.length < 2 || cells.some(([r, c]) => r < 0 || r >= st.R || c < 0 || c >= st.C)) return { k: 'none' };
@@ -172,7 +190,12 @@ function check(st, a, b, found = [], bonusFound = false) {
   if (st.bonus && (st.bonus.s === s || st.bonus.s === rev(s))) return { k: bonusFound ? 'found' : 'bonus' };
   // dentro de una palabra que falta: «casi», no cuenta como fallo
   const near = st.words.findIndex((o, j) => !found[j] && cells.every(([r, c]) => cellsOf(o).some(([y, x]) => y === r && x === c)));
-  return near >= 0 ? { k: 'near', i: near } : { k: 'miss' };
+  if (near >= 0) return { k: 'near', i: near };
+  // se ha pasado de largo: lleva dentro una palabra entera que falta
+  const over = st.words.findIndex((o, j) => !found[j] && cellsOf(o).every(([y, x]) => cells.some(([r, c]) => y === r && x === c)));
+  if (over >= 0) return { k: 'over', i: over };
+  // un resbalón de dos letras no cuenta como fallo
+  return cells.length < 3 ? { k: 'none' } : { k: 'miss' };
 }
 // estrellas: 3 sin pistas ni fallos; 2 con un par; 1 con más
 const starsFor = (hints, misses) => hints + misses === 0 ? 3 : hints + misses <= 2 ? 2 : 1;

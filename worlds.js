@@ -29,10 +29,10 @@ const WORLD_DATA = [
     decos: [`<path d="M-10 -4 h20 l-3 14 h-14z" fill="#8B5A2B"/><circle cx="-4" cy="-6" r="5" fill="#E03131"/><circle cx="4" cy="-6" r="5" fill="#FFD43B"/>`, `<ellipse rx="12" ry="7" fill="#E8B96A"/><path d="M-6 -3 l4 4 M0 -4 l4 4" stroke="#B5762F" stroke-width="2"/>`, LETTER('Ñ', 'var(--t2)'), `<path d="M-10 6 L0 -10 L10 6z" fill="#FFD43B"/><circle cx="-2" cy="1" r="1.6" fill="#E8B96A"/>`],
     landmark: ['El puesto de quesos', `<rect x="-20" y="-4" width="40" height="22" fill="#FFF3E0"/><path d="M-24 -4 h48 l-6 -14 h-36z" fill="var(--t2)"/><path d="M-10 12 L0 0 L10 12z" fill="#FFD43B"/>`] },
   { name: 'La Granja del Bosque', c: '#2F9E44', theme: ['#40C057', '#B5762F', '#FFF3BF'], news: 'palabras al revés',
-    intro: 'En la granja, junto al bosque, las palabras se han puesto del revés para esconderse mejor. Algunas se leen de derecha a izquierda o de abajo arriba. Puedes marcarlas desde cualquiera de sus dos puntas.',
+    intro: 'En la granja, junto al bosque, las palabras se han puesto del revés para esconderse mejor. Algunas se leen de derecha a izquierda, de abajo arriba o en diagonal hacia atrás. Puedes marcarlas desde cualquiera de sus dos puntas.',
     mid: 'Un erizo muy educado te saluda: «El remolino se llama Ventolera. Es un viento jovencito y está triste: dice que nadie le cuenta cuentos».',
     outro: 'Las gallinas cacarean contentas. Ventolera ha soplado hacia el mar: se oyen gaviotas y huele a sal.',
-    tip: 'Algunas palabras están al revés: búscalas también de derecha a izquierda.',
+    tip: 'Algunas palabras van al revés: búscalas también de derecha a izquierda y de abajo arriba.',
     scene: () => hills('var(--t1)', 'color-mix(in srgb, var(--t1) 70%, #1b3d10)') + range(5, i => `<g transform="translate(${20 + i * 40} ${96 - (i % 2) * 8}) scale(1.4)">${TREE('color-mix(in srgb, var(--t1) 75%, #0b2a14)')}</g>`) +
       `<g transform="translate(300 92)"><rect x="-30" y="-10" width="60" height="36" fill="#C92A2A"/><path d="M-36 -8 L0 -34 L36 -8z" fill="#862E2E"/><rect x="-10" y="6" width="20" height="20" fill="#fff"/><path d="M-10 6 l20 20 M10 6 l-20 20" stroke="#C92A2A" stroke-width="2"/></g>`,
     decos: [TREE('var(--t1)'), `<ellipse rx="9" ry="8" fill="#fff"/><circle cx="7" cy="-6" r="5" fill="#fff"/><path d="M7 -12 l2 -3 l2 3z" fill="#E03131"/><path d="M11 -6 l4 1 l-4 1z" fill="#FFA94D"/>`, LETTER('Z', 'var(--t2)'), `<ellipse rx="10" ry="7" fill="#8B5A2B"/><path d="M-8 -4 l-3 -5 M-4 -6 l-1 -6 M0 -7 l1 -6 M4 -6 l3 -5" stroke="#5C3A1E" stroke-width="2"/><circle cx="8" cy="0" r="1.5" fill="#000"/>`],
@@ -55,7 +55,7 @@ const WORLD_DATA = [
       `<g transform="translate(300 96)"><path d="M-40 0 L0 -36 L40 0z" fill="var(--t2)"/><rect x="-36" y="0" width="72" height="32" fill="#fff"/>${range(4, i => `<rect x="${-30 + i * 17}" y="6" width="4" height="26" fill="var(--t1)"/>`)}</g>`,
     decos: [`<path d="M-4 8 V-10 l12 -3 V5" stroke="var(--t2)" stroke-width="3" fill="none"/><circle cx="-7" cy="8" r="4" fill="var(--t2)"/><circle cx="5" cy="5" r="4" fill="var(--t2)"/>`, `<circle r="9" fill="#FF8787"/><path d="M0 9 v10" stroke="#333"/>`, LETTER('?', '#AE3EC9'), `<path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4z" fill="#FFD43B"/>`],
     landmark: ['La noria', `<circle cy="-6" r="18" fill="none" stroke="var(--t1)" stroke-width="3"/>${range(6, i => `<circle cx="${(Math.cos(i * 1.05) * 18).toFixed(1)}" cy="${(Math.sin(i * 1.05) * 18 - 6).toFixed(1)}" r="4" fill="var(--t2)"/>`)}<path d="M-10 18 L0 -6 L10 18" stroke="var(--t1)" stroke-width="3" fill="none"/>`] },
-  { name: 'La Estación de los Trenes', c: '#E8590C', theme: ['#FF922B', '#495057', '#FFE8CC'], news: 'lista con pistas',
+  { name: 'La Estación de los Trenes', c: '#E8590C', theme: ['#FF922B', '#495057', '#FFE8CC'], news: 'lista a medias',
     intro: 'En la estación hay tanto ajetreo que las palabras de la lista se han borrado a medias. Solo ves la primera letra y cuántas letras tiene cada una. Al encontrarla, aparece entera.',
     mid: 'El jefe de estación consulta su reloj: «Ventolera subió al tren de las ocho sin billete. Iba leyendo los carteles en voz alta, letra a letra».',
     outro: 'El tren ha parado en un barrio de casitas con balcones. Tilde aparca el Bibliobús en la plaza.',
@@ -92,9 +92,10 @@ const WORLD_DATA = [
     decos: [`<rect x="-8" y="-16" width="16" height="30" fill="var(--t1)"/><rect x="-4" y="-12" width="3" height="4" fill="#FFF3BF"/><rect x="2" y="-12" width="3" height="4" fill="#FFF3BF"/>`, BOOK('var(--t2)'), LETTER('C', 'var(--t2)'), `<rect x="-2" y="-14" width="4" height="28" fill="#495057"/><rect x="-6" y="-16" width="12" height="20" rx="3" fill="#333"/><circle cy="-11" r="2.5" fill="#E03131"/><circle cy="-5" r="2.5" fill="#FFD43B"/><circle cy="1" r="2.5" fill="#51CF66"/>`],
     landmark: ['La librería', `<rect x="-20" y="-6" width="40" height="24" fill="#fff"/><rect x="-22" y="-12" width="44" height="8" fill="var(--t2)"/><g transform="translate(0 6) scale(.6)">${BOOK('var(--t1)')}</g>`] },
   { name: 'El Faro de las Historias', c: '#7048E8', theme: ['#9775FA', '#FFD43B', '#FFFFFF'], news: 'todo junto',
-    intro: 'Dentro del faro, las palabras de los cuentos dan vueltas como luciérnagas. Aquí se junta todo: diagonales, palabras al revés, lista con pistas, reloj y corazones. ¡Las últimas sopas son las más difíciles!',
+    intro: 'Dentro del faro, las palabras de los cuentos dan vueltas como luciérnagas. Aquí se junta todo: palabras al revés y cruzadas, palabra secreta, lista a medias, reloj y corazones. ¡Las últimas sopas son las más difíciles!',
     mid: 'Ventolera lee su primera frase entera: «Érase una vez…». Tilde se quita las gafas para secarse una lágrima de emoción.',
     outro: 'Todas las palabras han vuelto a sus libros. Ventolera promete soplar despacito y pasar las páginas a quien lea en el parque. El faro se convierte en biblioteca y Tilde te nombra bibliotecaria de honor. ¡Fin de la historia!',
+    tip: 'Todo junto: lista a medias, reloj y corazones. Ve con calma y mira bien antes de soltar.',
     scene: () => `<rect x="0" y="120" width="400" height="40" fill="color-mix(in srgb, var(--t1) 50%, #1c1340)"/>` + range(14, i => `<circle cx="${(i * 67) % 400}" cy="${(i * 29) % 80 + 8}" r="${1.5 + i % 3}" fill="#FFE066"/>`) +
       `<g transform="translate(200 120)"><path d="M-22 0 L-14 -86 H14 L22 0z" fill="#fff"/><rect x="-14" y="-62" width="28" height="12" fill="var(--t1)"/><rect x="-16" y="-30" width="32" height="12" fill="var(--t1)"/><rect x="-12" y="-104" width="24" height="18" fill="#FFE066"/><path d="M-16 -104 h32 l-16 -14z" fill="var(--t1)"/>` +
       `<path d="M12 -96 L120 -120 L120 -76z M-12 -96 L-120 -120 L-120 -76z" fill="#FFE066" opacity=".35"/></g>`,

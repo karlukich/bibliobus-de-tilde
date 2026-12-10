@@ -83,7 +83,11 @@ const st = E.makeLevel(100, 'facil', 3), o = st.words[0], cells = E.cellsOf(o), 
 bad(E.check(st, [o.r, o.c], end, [true]).k === 'found', 'palabra ya encontrada');
 bad(E.check(st, cells[0], cells[1]).k === 'near' && E.check(st, cells[0], cells[1]).i === 0, 'casi (dentro de una palabra)');
 bad(E.check(st, [0, 0], [1, 2]).k === 'none' && E.check(st, [2, 2], [2, 2]).k === 'none', 'línea no recta o una sola letra');
-{ let miss = false; for (let r = 0; r < st.R && !miss; r++) for (let c = 0; c + 1 < st.C && !miss; c++) miss = E.check(st, [r, c], [r, c + 1]).k === 'miss'; bad(miss, 'hay fallos posibles') }
+{ let miss = false; for (let r = 0; r < st.R && !miss; r++) for (let c = 0; c + 2 < st.C && !miss; c++) miss = E.check(st, [r, c], [r, c + 2]).k === 'miss'; bad(miss, 'hay fallos posibles') }
+{ let slip = true; for (let r = 0; r < st.R; r++) for (let c = 0; c + 1 < st.C; c++) if (E.check(st, [r, c], [r, c + 1]).k === 'miss') slip = false; bad(slip, 'dos letras sueltas no cuentan como fallo') }
+// pasarse de largo: «casi», no fallo
+{ const ext = [end[0] + E.DIRS[o.d][0], end[1] + E.DIRS[o.d][1]];
+  if (ext[0] >= 0 && ext[0] < st.R && ext[1] >= 0 && ext[1] < st.C) bad(E.check(st, [o.r, o.c], ext).k === 'over', 'pasarse de largo') }
 bad(JSON.stringify(E.snap(st, [2, 2], 2.3, 6.4)) === '[2,6]', 'encaje horizontal');
 bad(JSON.stringify(E.snap(st, [2, 2], 4.8, 5.2)) === '[5,5]', 'encaje diagonal');
 bad(JSON.stringify(E.snap(st, [2, 2], -9, 2.3)) === '[0,2]', 'encaje recortado al borde');
