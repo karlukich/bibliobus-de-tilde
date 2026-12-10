@@ -17,7 +17,7 @@ H.play(100); {
   const st = D().st, svg = G.svg(), s = Math.min(360 / st.C, 520 / st.R), ox = (360 - st.C * s) / 2, oy = (520 - st.R * s) / 2;
   const at = ([r, c], jit = 0) => ({ clientX: ox + (c + .5) * s + jit, clientY: oy + (r + .5) * s - jit, pointerId: 1 });
   for (const o of st.words) { const [a, b] = ends(o); svg.dispatch('pointerdown', at(a)); svg.dispatch('pointermove', at([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])); svg.dispatch('pointermove', at(b, s * .2)); svg.dispatch('pointerup', at(b)) }
-  chk(st.words.some(o => o.d >= 4), 'hay palabras al revés'); chk(H.ended() && H.endTitle() === '¡Perfecto!', 'ganar arrastrando: ' + H.endTitle());
+  chk(st.words.some(o => o.d >= 4), 'hay palabras al revés'); chk(H.ended() && /Perfecto|Impecable|De diez|Bordado|Fantástico/.test(H.endTitle()), 'ganar arrastrando: ' + H.endTitle());
 }
 
 // «casi» y repetir una encontrada no cuentan como fallo
@@ -27,7 +27,7 @@ H.play(70); { const o = D().st.words[0], [a, b] = ends(o), c1 = cellsOf(o)[1];
 // pista: gasta una, marca la primera letra de una palabra que falta y baja a 2 estrellas
 H.play(5); { const before = +H.$('hints').textContent; H.click('bAction');
   chk(+H.$('hints').textContent === before - 1 && D().hinted[0] === 0 && D().hintsUsed === 1, 'pista gasta una');
-  solveAll(); chk(H.endTitle() === '¡Muy bien!', 'con pista, dos estrellas: ' + H.endTitle()) }
+  solveAll(); chk(/Muy bien|Qué bien|Bien hecho|Genial/.test(H.endTitle()), 'con pista, dos estrellas: ' + H.endTitle()) }
 
 // palabra secreta (mundo 5): regala una pista
 H.play(125); { const h = D().hints, b = D().st.bonus; chk(b, 'hay secreta');
